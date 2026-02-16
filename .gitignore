@@ -1,0 +1,92 @@
+# OS
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Root temp
+*.log
+*.tmp
+
+# React Native app (rn/)
+rn/node_modules/
+rn/.bundle/
+rn/.idea/
+rn/.metro-health-check*
+rn/coverage/
+rn/npm-debug.log*
+rn/yarn-error.log*
+rn/yarn-debug.log*
+rn/build/
+rn/DerivedData/
+
+# RN Android
+rn/android/.gradle/
+rn/android/.kotlin/
+rn/android/.idea/
+rn/android/build/
+rn/android/local.properties
+rn/android/**/build/
+rn/android/**/.cxx/
+rn/android/gradle/gradle-daemon-jvm.properties
+rn/android/*.iml
+rn/android/*.hprof
+rn/android/*.keystore
+!rn/android/**/debug.keystore
+
+# RN iOS
+rn/ios/Pods/
+rn/ios/build/
+rn/ios/**/xcuserdata/
+rn/ios/**/*.xcuserstate
+rn/ios/**/*.xcworkspace/xcuserdata/
+rn/ios/.xcode.env.local
+rn/vendor/bundle/
+
+# Local debug artifacts in rn
+rn/tmp_*
+rn/ui_*.xml
+rn/window_dump*.xml
+rn/shot_*.png
+rn/loop_*.png
+rn/preset_*.png
+rn/after_cmd.png
+rn/before_cmd.png
+rn/check_*.png
+rn/cmdcheck_*.png
+rn/log_*.log
+rn/classes*.dex
+rn/tombstone_*.txt
+
+# Unity project (unity/)
+unity/[Ll]ibrary/
+unity/[Tt]emp/
+unity/[Oo]bj/
+unity/[Bb]uild/
+unity/[Bb]uilds/
+unity/[Ll]ogs/
+unity/[Uu]ser[Ss]ettings/
+unity/[Mm]emoryCaptures/
+unity/[Rr]ecordings/
+unity/.gradle/
+unity/.idea/
+unity/.vs/
+unity/.vscode/
+
+# Unity generated C# solution files
+unity/*.csproj
+unity/*.unityproj
+unity/*.sln
+unity/*.suo
+unity/*.tmp
+unity/*.user
+unity/*.userprefs
+unity/*.pidb
+unity/*.booproj
+unity/*.svd
+unity/*.pdb
+unity/*.mdb
+unity/*.opendb
+unity/*.VC.db
+
+# Unity package/cache artifacts
+unity/Assets/AssetStoreTools*

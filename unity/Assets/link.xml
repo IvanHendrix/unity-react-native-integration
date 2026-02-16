@@ -1,0 +1,16 @@
+<linker>
+  <assembly fullname="Assembly-CSharp">
+    <type fullname="Runtime.Bridge.UnityBridgeGateway" preserve="all" />
+    <type fullname="Runtime.Bridge.ReactNativeEmitter" preserve="all" />
+    <type fullname="Runtime.Bridge.AnimationEventRelay" preserve="all" />
+    <type fullname="Runtime.Bridge.UnityEventNames" preserve="all" />
+
+    <type fullname="Runtime.Features.Avatar.AvatarController" preserve="all" />
+    <type fullname="Runtime.Features.Avatar.AvatarTapInteraction" preserve="all" />
+
+    <type fullname="Runtime.Contracts.RotatePayload" preserve="all" />
+    <type fullname="Runtime.Contracts.AnimPayload" preserve="all" />
+    <type fullname="Runtime.Contracts.AnimationClipPayload" preserve="all" />
+    <type fullname="Runtime.Contracts.InteractionPayload" preserve="all" />
+  </assembly>
+</linker>

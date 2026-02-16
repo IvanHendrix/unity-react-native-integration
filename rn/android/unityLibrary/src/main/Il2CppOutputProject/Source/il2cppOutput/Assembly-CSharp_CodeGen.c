@@ -1,0 +1,234 @@
+﻿#include "pch-c.h"
+#ifndef _MSC_VER
+# include <alloca.h>
+#else
+# include <malloc.h>
+#endif
+
+
+#include "codegen/il2cpp-codegen-metadata.h"
+
+
+
+
+
+extern void UnitySourceGeneratedAssemblyMonoScriptTypes_v1_Get_mBEB95BEB954BB63E9710BBC7AD5E78C4CB0A0033 (void);
+extern void UnitySourceGeneratedAssemblyMonoScriptTypes_v1__ctor_mE70FB23ACC1EA12ABC948AA22C2E78B2D0AA39B1 (void);
+extern void AvatarController_add_AvatarRotated_mF83C5F4D9A4B4240662D3A2CB39115EFC90996DD (void);
+extern void AvatarController_remove_AvatarRotated_m3B89CAB33FDE897D29A66BB171E59E43BB6037FC (void);
+extern void AvatarController_add_AnimationChanged_mDBBBAE023FDA44381F1596DEADACCB1D8BC08F92 (void);
+extern void AvatarController_remove_AnimationChanged_mBD6920CA2AAD988DD23F8ECD229FCD32898F60AD (void);
+extern void AvatarController_add_AnimationFinished_mCF4FCA27BD78594E16DD86191B83D6691494AE55 (void);
+extern void AvatarController_remove_AnimationFinished_mF211986806C52400CF7C2F0471F2940775A66344 (void);
+extern void AvatarController_add_InteractionTriggered_mED34B636EC6547F16D97C46FCFD01FF6CC0A09BD (void);
+extern void AvatarController_remove_InteractionTriggered_m9CF63A8CD0C7AC58BFC19BCF842AC6F13383B46F (void);
+extern void AvatarController_Start_m7CA2A3F89E9268F6658AF7AB2FA5FC7314DCA398 (void);
+extern void AvatarController_RotateAvatar_mDB874797FB70CD0D4AFC51CFBEFF2D4B211DF23D (void);
+extern void AvatarController_PlayAnimation_m7159C31C0F7F10ADBC91F67BC86748BCEAFEE198 (void);
+extern void AvatarController_PlayNextAnimation_m4B07ABD4F36192465F9BCB7FF1B633C45C9C330F (void);
+extern void AvatarController_TriggerInteraction_m0CCEB16E139616E3F78C025E65EF3B6464763218 (void);
+extern void AvatarController_OnAnimationFinishedEvent_m56589CF1EA355E192DFCB9DFE87AF367C8D3873D (void);
+extern void AvatarController_EmitAnimationFinished_m4EA9F118EE9DC9B01050862E5387052C6C77B7DF (void);
+extern void AvatarController_PlayClip_m48F07BA3720243DDD5FC4778F1617CA8C235434B (void);
+extern void AvatarController_ParseInteractionId_m267D92D88055B7250F5B5BD00D7D02622B11100F (void);
+extern void AvatarController__ctor_mE07145D38400913C83794DC996B31FEE1AD1DB0F (void);
+extern void AvatarTapInteraction_Reset_m1D5C8AF55FC11DD677C4D879B5CE431E0978064E (void);
+extern void AvatarTapInteraction_OnMouseDown_m7A81A4A97F1BAB2FF936323DE6A33FE02A9F15E7 (void);
+extern void AvatarTapInteraction__ctor_m047B96480E40E48EAD16B26DB9286376F3224C7A (void);
+extern void AnimationClipPayload__ctor_mB3F008E9314B3D9EC38087DD0E1800B593571A92 (void);
+extern void AnimPayload__ctor_m402AD3FA09C9D55ABD1AB6FF896C89867D1E2C1A (void);
+extern void InteractionPayload__ctor_m3716623C71B6AEDC989DD0C345C7161F4FD5DAB5 (void);
+extern void RotatePayload__ctor_m87E2A3A3EEAAE2E933DCA2CC820E71791A1A50CB (void);
+extern void AnimationEventRelay_OnAnimationFinishedEvent_m07A990190EB32B484EDD5A164DC4D5C1B61DF4AE (void);
+extern void AnimationEventRelay_Reset_mFB38C41EBFB0C95CB91EDED4F5E21B227DE57DB6 (void);
+extern void AnimationEventRelay_OnValidate_m5CDB846E6C6F683A74C94086D07E030D6103B0F1 (void);
+extern void AnimationEventRelay__ctor_m69DCB4CFA7CE7DFE67F9088C47B10ED43CE19663 (void);
+extern void ReactNativeEmitter_Emit_m8D0A198E5A38FA5DF38786C8B971F78AA7F1A732 (void);
+extern void UnityBridgeGateway_Awake_mF20656E38A44D726F5BC2812F865F0F704AE655A (void);
+extern void UnityBridgeGateway_OnEnable_m23944BBFF2363A9BD3799B2242DC55B9EDA6C518 (void);
+extern void UnityBridgeGateway_OnDisable_m4CEC16FE2D9EAF61352ABFA20ECD022EC5FEA8DF (void);
+extern void UnityBridgeGateway_Start_mB56DF35322066C151CF10F36A100A6AD9CEFD08B (void);
+extern void UnityBridgeGateway_Dispatch_m3F677FF53F772457706305CA0F66EA434E8B536B (void);
+extern void UnityBridgeGateway_RotateAvatar_m2EAC5763EC98D45F3AC0753CC6780471F99B3418 (void);
+extern void UnityBridgeGateway_PlayAnimation_m9FD9B1A3CCB9DBCF19E290CFFCA73883B99F86C2 (void);
+extern void UnityBridgeGateway_PlayNextAnimation_m386DB815A0AA33812D42EEE7CF15E9E3F75F4B50 (void);
+extern void UnityBridgeGateway_TriggerInteraction_mC380DC115D5BED78938BEC382BE0FD63B31A960F (void);
+extern void UnityBridgeGateway_OnAnimationFinishedEvent_mE382767B18638E826717F0FB18F461369BD14696 (void);
+extern void UnityBridgeGateway_SendEventToReact_m54F9583A574CEF907B7316EA429C244046290CD0 (void);
+extern void UnityBridgeGateway_ExecuteCommand_mDA114AB363CB7B0848DA7D2ABB5F9E84CCD1846A (void);
+extern void UnityBridgeGateway_TryInvoke_mB83DCE84108DA21BBDECE21E753A1A67402F31A4 (void);
+extern void UnityBridgeGateway_ResolveMethod_m8A2D5B6EE3BB98FDB682CC84D8F42880475B67AD (void);
+extern void UnityBridgeGateway_EnsureAvatarController_mA903B1A01628693EE6F9C3059C3A690B1E7D8D60 (void);
+extern void UnityBridgeGateway_EnsureCommandReceiver_m08CA6FF09BBF4F72887C3411B6757FE3AF249A05 (void);
+extern void UnityBridgeGateway_BindAvatarEvents_m579657013F785518EE3EE5299012EC7262A9A4FF (void);
+extern void UnityBridgeGateway_UnbindAvatarEvents_mA8DC6D59C287F592EFD99D2F301A4B1B7BDF3F72 (void);
+extern void UnityBridgeGateway_OnAvatarRotated_mEF32F53ACD9DC7BCB21AC0823C825CABEBDBC755 (void);
+extern void UnityBridgeGateway_OnAnimationChanged_m1F71C5FF110BC4D975C72D5859A354DECE3EE1FD (void);
+extern void UnityBridgeGateway_OnAnimationFinished_m43771453EED79065DCAC25028758CB706FE8AD3E (void);
+extern void UnityBridgeGateway_OnInteractionTriggered_m2EFEA8D0F179986906936EA5BCD1E09CAAE1A314 (void);
+extern void UnityBridgeGateway__ctor_m0182F45A7E12D3B875449AEE9E3F9F1391559152 (void);
+extern void CommandEnvelope__ctor_m4F9E9E017E3D94BC50CAD0C9F8120CFF3BECB835 (void);
+static Il2CppMethodPointer s_methodPointers[59] = 
+{
+	UnitySourceGeneratedAssemblyMonoScriptTypes_v1_Get_mBEB95BEB954BB63E9710BBC7AD5E78C4CB0A0033,
+	UnitySourceGeneratedAssemblyMonoScriptTypes_v1__ctor_mE70FB23ACC1EA12ABC948AA22C2E78B2D0AA39B1,
+	AvatarController_add_AvatarRotated_mF83C5F4D9A4B4240662D3A2CB39115EFC90996DD,
+	AvatarController_remove_AvatarRotated_m3B89CAB33FDE897D29A66BB171E59E43BB6037FC,
+	AvatarController_add_AnimationChanged_mDBBBAE023FDA44381F1596DEADACCB1D8BC08F92,
+	AvatarController_remove_AnimationChanged_mBD6920CA2AAD988DD23F8ECD229FCD32898F60AD,
+	AvatarController_add_AnimationFinished_mCF4FCA27BD78594E16DD86191B83D6691494AE55,
+	AvatarController_remove_AnimationFinished_mF211986806C52400CF7C2F0471F2940775A66344,
+	AvatarController_add_InteractionTriggered_mED34B636EC6547F16D97C46FCFD01FF6CC0A09BD,
+	AvatarController_remove_InteractionTriggered_m9CF63A8CD0C7AC58BFC19BCF842AC6F13383B46F,
+	AvatarController_Start_m7CA2A3F89E9268F6658AF7AB2FA5FC7314DCA398,
+	AvatarController_RotateAvatar_mDB874797FB70CD0D4AFC51CFBEFF2D4B211DF23D,
+	AvatarController_PlayAnimation_m7159C31C0F7F10ADBC91F67BC86748BCEAFEE198,
+	AvatarController_PlayNextAnimation_m4B07ABD4F36192465F9BCB7FF1B633C45C9C330F,
+	AvatarController_TriggerInteraction_m0CCEB16E139616E3F78C025E65EF3B6464763218,
+	AvatarController_OnAnimationFinishedEvent_m56589CF1EA355E192DFCB9DFE87AF367C8D3873D,
+	AvatarController_EmitAnimationFinished_m4EA9F118EE9DC9B01050862E5387052C6C77B7DF,
+	AvatarController_PlayClip_m48F07BA3720243DDD5FC4778F1617CA8C235434B,
+	AvatarController_ParseInteractionId_m267D92D88055B7250F5B5BD00D7D02622B11100F,
+	NULL,
+	AvatarController__ctor_mE07145D38400913C83794DC996B31FEE1AD1DB0F,
+	AvatarTapInteraction_Reset_m1D5C8AF55FC11DD677C4D879B5CE431E0978064E,
+	AvatarTapInteraction_OnMouseDown_m7A81A4A97F1BAB2FF936323DE6A33FE02A9F15E7,
+	AvatarTapInteraction__ctor_m047B96480E40E48EAD16B26DB9286376F3224C7A,
+	AnimationClipPayload__ctor_mB3F008E9314B3D9EC38087DD0E1800B593571A92,
+	AnimPayload__ctor_m402AD3FA09C9D55ABD1AB6FF896C89867D1E2C1A,
+	InteractionPayload__ctor_m3716623C71B6AEDC989DD0C345C7161F4FD5DAB5,
+	RotatePayload__ctor_m87E2A3A3EEAAE2E933DCA2CC820E71791A1A50CB,
+	AnimationEventRelay_OnAnimationFinishedEvent_m07A990190EB32B484EDD5A164DC4D5C1B61DF4AE,
+	AnimationEventRelay_Reset_mFB38C41EBFB0C95CB91EDED4F5E21B227DE57DB6,
+	AnimationEventRelay_OnValidate_m5CDB846E6C6F683A74C94086D07E030D6103B0F1,
+	AnimationEventRelay__ctor_m69DCB4CFA7CE7DFE67F9088C47B10ED43CE19663,
+	ReactNativeEmitter_Emit_m8D0A198E5A38FA5DF38786C8B971F78AA7F1A732,
+	NULL,
+	UnityBridgeGateway_Awake_mF20656E38A44D726F5BC2812F865F0F704AE655A,
+	UnityBridgeGateway_OnEnable_m23944BBFF2363A9BD3799B2242DC55B9EDA6C518,
+	UnityBridgeGateway_OnDisable_m4CEC16FE2D9EAF61352ABFA20ECD022EC5FEA8DF,
+	UnityBridgeGateway_Start_mB56DF35322066C151CF10F36A100A6AD9CEFD08B,
+	UnityBridgeGateway_Dispatch_m3F677FF53F772457706305CA0F66EA434E8B536B,
+	UnityBridgeGateway_RotateAvatar_m2EAC5763EC98D45F3AC0753CC6780471F99B3418,
+	UnityBridgeGateway_PlayAnimation_m9FD9B1A3CCB9DBCF19E290CFFCA73883B99F86C2,
+	UnityBridgeGateway_PlayNextAnimation_m386DB815A0AA33812D42EEE7CF15E9E3F75F4B50,
+	UnityBridgeGateway_TriggerInteraction_mC380DC115D5BED78938BEC382BE0FD63B31A960F,
+	UnityBridgeGateway_OnAnimationFinishedEvent_mE382767B18638E826717F0FB18F461369BD14696,
+	UnityBridgeGateway_SendEventToReact_m54F9583A574CEF907B7316EA429C244046290CD0,
+	UnityBridgeGateway_ExecuteCommand_mDA114AB363CB7B0848DA7D2ABB5F9E84CCD1846A,
+	UnityBridgeGateway_TryInvoke_mB83DCE84108DA21BBDECE21E753A1A67402F31A4,
+	UnityBridgeGateway_ResolveMethod_m8A2D5B6EE3BB98FDB682CC84D8F42880475B67AD,
+	UnityBridgeGateway_EnsureAvatarController_mA903B1A01628693EE6F9C3059C3A690B1E7D8D60,
+	UnityBridgeGateway_EnsureCommandReceiver_m08CA6FF09BBF4F72887C3411B6757FE3AF249A05,
+	UnityBridgeGateway_BindAvatarEvents_m579657013F785518EE3EE5299012EC7262A9A4FF,
+	UnityBridgeGateway_UnbindAvatarEvents_mA8DC6D59C287F592EFD99D2F301A4B1B7BDF3F72,
+	UnityBridgeGateway_OnAvatarRotated_mEF32F53ACD9DC7BCB21AC0823C825CABEBDBC755,
+	UnityBridgeGateway_OnAnimationChanged_m1F71C5FF110BC4D975C72D5859A354DECE3EE1FD,
+	UnityBridgeGateway_OnAnimationFinished_m43771453EED79065DCAC25028758CB706FE8AD3E,
+	UnityBridgeGateway_OnInteractionTriggered_m2EFEA8D0F179986906936EA5BCD1E09CAAE1A314,
+	NULL,
+	UnityBridgeGateway__ctor_m0182F45A7E12D3B875449AEE9E3F9F1391559152,
+	CommandEnvelope__ctor_m4F9E9E017E3D94BC50CAD0C9F8120CFF3BECB835,
+};
+static const int32_t s_InvokerIndices[59] = 
+{
+	2335,
+	1176,
+	994,
+	994,
+	994,
+	994,
+	994,
+	994,
+	994,
+	994,
+	1176,
+	994,
+	994,
+	994,
+	994,
+	994,
+	994,
+	590,
+	911,
+	0,
+	1176,
+	1176,
+	1176,
+	1176,
+	1176,
+	1176,
+	1176,
+	1176,
+	994,
+	1176,
+	1176,
+	1176,
+	1983,
+	0,
+	1176,
+	1176,
+	1176,
+	1176,
+	994,
+	994,
+	994,
+	994,
+	994,
+	994,
+	598,
+	598,
+	269,
+	479,
+	1176,
+	1176,
+	1176,
+	1176,
+	2282,
+	2282,
+	2282,
+	2282,
+	0,
+	1176,
+	1176,
+};
+static const Il2CppTokenRangePair s_rgctxIndices[3] = 
+{
+	{ 0x06000014, { 0, 2 } },
+	{ 0x06000022, { 2, 1 } },
+	{ 0x06000039, { 3, 2 } },
+};
+extern const uint32_t g_rgctx_T_t7BCA22EF87A44105EEBBE0A847BB0AE825F14AC9;
+extern const uint32_t g_rgctx_JsonUtility_FromJson_TisT_t7BCA22EF87A44105EEBBE0A847BB0AE825F14AC9_m84A02D82C243912BE22FBFEE0BD8C977EF4646D1;
+extern const uint32_t g_rgctx_T_t7C36CEDCF0C60C773385B02E5C1C723155C4B7BD;
+extern const uint32_t g_rgctx_T_t1C795C56892A19ADAAD78EAA93586F601B257A07;
+extern const uint32_t g_rgctx_JsonUtility_FromJson_TisT_t1C795C56892A19ADAAD78EAA93586F601B257A07_m378658576C77A88B7809C59C5D44B623D3D2F9FF;
+static const Il2CppRGCTXDefinition s_rgctxValues[5] = 
+{
+	{ (Il2CppRGCTXDataType)2, (const void *)&g_rgctx_T_t7BCA22EF87A44105EEBBE0A847BB0AE825F14AC9 },
+	{ (Il2CppRGCTXDataType)3, (const void *)&g_rgctx_JsonUtility_FromJson_TisT_t7BCA22EF87A44105EEBBE0A847BB0AE825F14AC9_m84A02D82C243912BE22FBFEE0BD8C977EF4646D1 },
+	{ (Il2CppRGCTXDataType)2, (const void *)&g_rgctx_T_t7C36CEDCF0C60C773385B02E5C1C723155C4B7BD },
+	{ (Il2CppRGCTXDataType)2, (const void *)&g_rgctx_T_t1C795C56892A19ADAAD78EAA93586F601B257A07 },
+	{ (Il2CppRGCTXDataType)3, (const void *)&g_rgctx_JsonUtility_FromJson_TisT_t1C795C56892A19ADAAD78EAA93586F601B257A07_m378658576C77A88B7809C59C5D44B623D3D2F9FF },
+};
+IL2CPP_EXTERN_C const Il2CppCodeGenModule g_AssemblyU2DCSharp_CodeGenModule;
+const Il2CppCodeGenModule g_AssemblyU2DCSharp_CodeGenModule = 
+{
+	"Assembly-CSharp.dll",
+	59,
+	s_methodPointers,
+	0,
+	NULL,
+	s_InvokerIndices,
+	0,
+	NULL,
+	3,
+	s_rgctxIndices,
+	5,
+	s_rgctxValues,
+	NULL,
+	NULL,
+	NULL,
+	NULL,
+	NULL,
+};

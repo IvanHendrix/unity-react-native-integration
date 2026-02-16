@@ -1,0 +1,17 @@
+# Unity source assets (keep LFS scoped to Unity content)
+unity/Assets/**/*.fbx filter=lfs diff=lfs merge=lfs -text
+unity/Assets/**/*.blend filter=lfs diff=lfs merge=lfs -text
+unity/Assets/**/*.png filter=lfs diff=lfs merge=lfs -text
+unity/Assets/**/*.tga filter=lfs diff=lfs merge=lfs -text
+unity/Assets/**/*.psd filter=lfs diff=lfs merge=lfs -text
+unity/Assets/**/*.wav filter=lfs diff=lfs merge=lfs -text
+unity/Assets/**/*.mp4 filter=lfs diff=lfs merge=lfs -text
+unity/Assets/**/*.unitypackage filter=lfs diff=lfs merge=lfs -text
+
+# Unity Android export binaries in RN host app
+rn/android/unityLibrary/libs/*.jar filter=lfs diff=lfs merge=lfs -text
+rn/android/unityLibrary/src/main/assets/bin/Data/data.unity3d filter=lfs diff=lfs merge=lfs -text
+rn/android/unityLibrary/src/main/assets/bin/Data/Managed/Metadata/global-metadata.dat filter=lfs diff=lfs merge=lfs -text
+rn/android/unityLibrary/src/main/jniLibs/**/*.so filter=lfs diff=lfs merge=lfs -text
+rn/android/unityLibrary/src/main/jniStaticLibs/**/*.a filter=lfs diff=lfs merge=lfs -text
+rn/android/unityLibrary/symbols/**/*.so filter=lfs diff=lfs merge=lfs -text
