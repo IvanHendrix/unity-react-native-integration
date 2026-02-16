@@ -9,18 +9,46 @@ function Get-SdkDirFromLocalProperties {
     param([string]$Path)
 
     if (-not (Test-Path $Path)) {
-        throw "local.properties not found: $Path"
+        return $null
     }
 
     $line = (Get-Content $Path | Where-Object { $_ -match '^sdk\.dir=' } | Select-Object -First 1)
     if (-not $line) {
-        throw "sdk.dir was not found in $Path"
+        return $null
     }
 
     $value = $line.Substring("sdk.dir=".Length)
     $value = $value -replace '\\:', ':'
     $value = $value -replace '\\\\', '\'
     return $value
+}
+
+function Resolve-SdkDir {
+    param([string]$LocalPropsPath)
+
+    $fromLocalProps = Get-SdkDirFromLocalProperties -Path $LocalPropsPath
+    if ($fromLocalProps -and (Test-Path $fromLocalProps)) {
+        return $fromLocalProps
+    }
+
+    $candidates = @(
+        $env:ANDROID_SDK_ROOT,
+        $env:ANDROID_HOME
+    ) | Where-Object { -not [string]::IsNullOrWhiteSpace($_) -and (Test-Path $_) }
+
+    if ($candidates.Count -gt 0) {
+        return $candidates[0]
+    }
+
+    $adbCommand = Get-Command adb -ErrorAction SilentlyContinue
+    if ($adbCommand -and $adbCommand.Source) {
+        $sdkFromAdb = Split-Path (Split-Path $adbCommand.Source -Parent) -Parent
+        if ($sdkFromAdb -and (Test-Path $sdkFromAdb)) {
+            return $sdkFromAdb
+        }
+    }
+
+    throw "Android SDK path was not resolved. Set android/local.properties sdk.dir or ANDROID_SDK_ROOT/ANDROID_HOME."
 }
 
 function Get-ConnectedDevices {
@@ -71,7 +99,8 @@ function Ensure-EmulatorRunning {
             throw "No AVDs found. Create one in Android Studio Device Manager."
         }
 
-        $avd = $avds[0].Trim()
+        $avd = [string]@($avds)[0]
+        $avd = $avd.Trim()
         Write-Host "Starting emulator AVD: $avd"
         Start-Process -FilePath $emulatorExe -ArgumentList "-avd `"$avd`"" | Out-Null
     } else {
@@ -124,7 +153,7 @@ function Ensure-MetroRunning {
 $projectRoot = (Resolve-Path (Join-Path $PSScriptRoot "..")).Path
 $androidDir = Join-Path $projectRoot "android"
 $localProps = Join-Path $androidDir "local.properties"
-$sdkDir = Get-SdkDirFromLocalProperties -Path $localProps
+$sdkDir = Resolve-SdkDir -LocalPropsPath $localProps
 $adb = Join-Path $sdkDir "platform-tools\adb.exe"
 
 if (-not (Test-Path $adb)) {

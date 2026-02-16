@@ -5,12 +5,14 @@ import {
   NativeModules,
   Platform,
   Pressable,
+  requireNativeComponent,
   SafeAreaView,
   ScrollView,
   StatusBar,
   StyleSheet,
   Text,
   View,
+  ViewProps,
 } from 'react-native';
 
 type UnityCommandStatus = 'queued' | 'sent';
@@ -43,6 +45,10 @@ type UnityBridgeType = {
 type UnityNativeEvent = {
   eventName?: string;
   payload?: string;
+};
+
+type UnityPlayerViewProps = ViewProps & {
+  isPaused?: boolean;
 };
 
 type UnityEventName =
@@ -118,6 +124,25 @@ const persistedUiState: PersistedUiState = {
 };
 
 const { UnityBridge } = NativeModules as { UnityBridge?: UnityBridgeType };
+
+const getUnityPlayerViewNative = () => {
+  if (Platform.OS !== 'android') {
+    return null;
+  }
+
+  const cacheKey = '__RN_UNITY_PLAYER_VIEW_NATIVE__';
+  const globalCache = globalThis as Record<string, unknown>;
+  const cached = globalCache[cacheKey];
+  if (cached) {
+    return cached as ReturnType<typeof requireNativeComponent<UnityPlayerViewProps>>;
+  }
+
+  const component = requireNativeComponent<UnityPlayerViewProps>('UnityPlayerView');
+  globalCache[cacheKey] = component;
+  return component;
+};
+
+const UnityPlayerViewNative = getUnityPlayerViewNative();
 
 const appendEvent = (events: string[], item: string): string[] =>
   [item, ...events].slice(0, MAX_EVENT_LOG_ITEMS);
@@ -288,21 +313,6 @@ export default function App() {
     sendUnityCommand(UNITY_METHODS.playAnimation, JSON.stringify({ clip }));
   };
 
-  const openUnitySeparateActivity = useCallback(() => {
-    if (Platform.OS !== 'android') {
-      Alert.alert('Unsupported', 'Separate Unity Activity is available only on Android.');
-      return;
-    }
-    if (!UnityBridge?.openUnityActivity) {
-      Alert.alert('Unity bridge is missing', 'openUnityActivity is not available.');
-      return;
-    }
-
-    UnityBridge.openUnityActivity().catch(error => {
-      Alert.alert('Failed to open Unity Activity', String(error));
-    });
-  }, []);
-
   useEffect(() => {
     syncBridgeState().catch(error => {
       logEvent(`Bridge state sync failed: ${String(error)}`);
@@ -338,11 +348,17 @@ export default function App() {
     <SafeAreaView style={styles.root}>
       <StatusBar barStyle="light-content" />
       <View style={styles.container}>
-        <Text style={styles.title}>Unity Bridge</Text>
+        <Text style={styles.title}>Unity Bridge (Embedded)</Text>
 
-        <Pressable style={styles.secondaryButton} onPress={openUnitySeparateActivity}>
-          <Text style={styles.buttonText}>Open Unity (Separate Activity)</Text>
-        </Pressable>
+        <View style={styles.unityViewport}>
+          {UnityPlayerViewNative ? (
+            <UnityPlayerViewNative style={styles.unityPlayer} />
+          ) : (
+            <View style={styles.unityUnsupported}>
+              <Text style={styles.statusText}>Embedded Unity is available only on Android.</Text>
+            </View>
+          )}
+        </View>
 
         <Text style={styles.statusText}>
           {unityReady ? 'Unity status: READY' : 'Unity status: WAITING_FOR_READY'}
@@ -391,14 +407,25 @@ export default function App() {
 
 const styles = StyleSheet.create({
   root: { flex: 1, backgroundColor: '#0b1220' },
-  container: { flex: 1, justifyContent: 'center', alignItems: 'center', padding: 24, gap: 14 },
+  container: { flex: 1, alignItems: 'center', paddingHorizontal: 18, paddingVertical: 16, gap: 14 },
   title: { color: '#f8fafc', fontSize: 28, fontWeight: '700' },
   statusText: { color: '#cbd5e1', fontSize: 13 },
-  secondaryButton: {
-    backgroundColor: '#475569',
+  unityViewport: {
+    width: '100%',
+    maxWidth: 360,
+    height: 340,
+    backgroundColor: '#020617',
     borderRadius: 12,
-    paddingHorizontal: 18,
-    paddingVertical: 12,
+    borderWidth: 1,
+    borderColor: '#334155',
+    overflow: 'hidden',
+  },
+  unityPlayer: { flex: 1 },
+  unityUnsupported: {
+    flex: 1,
+    alignItems: 'center',
+    justifyContent: 'center',
+    paddingHorizontal: 16,
   },
   commandButton: {
     backgroundColor: '#1e293b',

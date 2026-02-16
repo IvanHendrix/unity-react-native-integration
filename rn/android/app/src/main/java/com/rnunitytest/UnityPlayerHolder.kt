@@ -2,6 +2,7 @@ package com.rnunitytest
 
 import android.app.Activity
 import android.util.Log
+import android.view.View
 import android.view.ViewGroup
 import android.widget.FrameLayout
 import com.unity3d.player.UnityPlayer
@@ -39,6 +40,8 @@ object UnityPlayerHolder {
         ),
       )
     }
+    container.requestLayout()
+    container.post { forcePlayerLayout(player, container) }
 
     attachedContainer = container
     resumeAndFocus(player, container, "attach()")
@@ -62,6 +65,7 @@ object UnityPlayerHolder {
     attachedContainer = null
     player.windowFocusChanged(false)
     player.onPause()
+    UnityBridgeModule.onUnityHostPaused()
     Log.i(TAG, "detach() -> onPause")
   }
 
@@ -80,6 +84,7 @@ object UnityPlayerHolder {
     }
     unityPlayer = null
     attachedContainer = null
+    UnityBridgeModule.onUnityHostPaused()
   }
 
   @Synchronized
@@ -87,6 +92,7 @@ object UnityPlayerHolder {
     if (attachedContainer != null) {
       Log.i(TAG, "pauseIfAttached() -> onPause")
       unityPlayer?.onPause()
+      UnityBridgeModule.onUnityHostPaused()
     }
   }
 
@@ -110,6 +116,7 @@ object UnityPlayerHolder {
     if (attachedContainer != null) {
       Log.i(TAG, "stopIfAttached() -> onStop")
       unityPlayer?.onStop()
+      UnityBridgeModule.onUnityHostPaused()
     }
   }
 
@@ -129,9 +136,11 @@ object UnityPlayerHolder {
   private fun resumeAndFocus(player: UnityPlayer, container: FrameLayout, source: String) {
     player.onStart()
     player.onResume()
+    UnityBridgeModule.onUnityHostResumed()
     container.post {
       player.requestFocus()
       player.windowFocusChanged(true)
+      forcePlayerLayout(player, container)
       Log.i(
         TAG,
         "$source -> onStart + onResume + focus true (container=${container.width}x${container.height})",
@@ -139,4 +148,27 @@ object UnityPlayerHolder {
     }
   }
 
+  private fun forcePlayerLayout(player: UnityPlayer, container: FrameLayout) {
+    val width = container.width
+    val height = container.height
+    if (width <= 0 || height <= 0) {
+      return
+    }
+
+    val params = (player.layoutParams as? FrameLayout.LayoutParams)
+      ?: FrameLayout.LayoutParams(
+        FrameLayout.LayoutParams.MATCH_PARENT,
+        FrameLayout.LayoutParams.MATCH_PARENT,
+      )
+    params.width = FrameLayout.LayoutParams.MATCH_PARENT
+    params.height = FrameLayout.LayoutParams.MATCH_PARENT
+    player.layoutParams = params
+
+    player.measure(
+      View.MeasureSpec.makeMeasureSpec(width, View.MeasureSpec.EXACTLY),
+      View.MeasureSpec.makeMeasureSpec(height, View.MeasureSpec.EXACTLY),
+    )
+    player.layout(0, 0, width, height)
+    player.requestLayout()
+  }
 }
